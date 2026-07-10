@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sage X3 ERP | Smart Manufacturing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      /* ================================
+   CSS
+================================ */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Segoe UI, Arial, sans-serif
+      }
+
+      body {
+        color: #1e293b;
+        background: #fff
+      }
+
+      .container {
+        max-width: 1140px;
+        width: 100%;
+        margin: auto;
+        padding: 0 20px
+      }
+
+      /* NAVBAR DESIGN */
+      .site-header {
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, .08);
+      }
+
+      .navbar {
+        height: 85px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* BRAND */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #2563eb, #38bdf8);
+        color: white;
+        border-radius: 14px;
+        font-size: 22px;
+      }
+
+      .brand-text h2 {
+        font-size: 24px;
+        line-height: 1;
+        color: #0f172a;
+      }
+
+      .brand-text span {
+        font-size: 13px;
+        color: #64748b;
+      }
+
+      /* MENU */
+      .main-menu {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+      }
+
+      .main-menu a {
+        position: relative;
+        text-decoration: none;
+        color: #334155;
+        font-size: 15px;
+        font-weight: 600;
+        transition: .3s;
+      }
+
+      .main-menu a:hover {
+        color: #2563eb;
+      }
+
+      /* underline animation */
+      .main-menu a:not(.nav-cta)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 0;
+        height: 3px;
+        background: #2563eb;
+        border-radius: 10px;
+        transition: .3s;
+      }
+
+      .main-menu a:hover::after {
+        width: 100%;
+      }
+
+      /* CTA BUTTON */
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: white !important;
+        padding: 13px 25px;
+        border-radius: 30px;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, .25);
+      }
+
+      .nav-cta:hover {
+        transform: translateY(-3px);
+      }
+
+      /* MOBILE BUTTON */
+      .menu-toggle {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #2563eb;
+      }
+
+      /* MOBILE RESPONSIVE */
+      @media(max-width:900px) {
+        .navbar {
+          height: auto;
+          padding: 20px;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .main-menu {
+          position: absolute;
+          top: 85px;
+          left: 0;
+          width: 100%;
+          background: white;
+          display: none;
+          flex-direction: column;
+          padding: 25px;
+          box-shadow:
+            0 20px 30px rgba(0, 0, 0, .1);
+        }
+
+        .main-menu.active {
+          display: flex;
+        }
+
+        .main-menu a {
+          width: 100%;
+          text-align: center;
+        }
+
+        .nav-cta {
+          justify-content: center;
+        }
+      }
+
+      /* PREMIUM ERP HERO SECTION*/
+      .hero-premium {
+        background:
+          radial-gradient(circle at top right,
+            #2563eb,
+            transparent 40%),
+          linear-gradient(135deg,
+            #041b35,
+            #0f4c81);
+        padding: 90px 0;
+        color: white;
+        overflow: hidden;
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .25);
+        padding: 12px 22px;
+        border-radius: 50px;
+        font-size: 14px;
+        margin-bottom: 25px;
+      }
+
+      .hero-content h1 {
+        font-size: 54px;
+        line-height: 1.15;
+        font-weight: 800;
+        margin-bottom: 25px;
+      }
+
+      .hero-content p {
+        font-size: 19px;
+        line-height: 1.7;
+        color: #dbeafe;
+        max-width: 620px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 20px;
+        margin-top: 35px;
+      }
+
+      .hero-primary {
+        background: #f97316;
+        padding: 16px 35px;
+        border-radius: 40px;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .hero-secondary {
+        border: 1px solid white;
+        padding: 16px 35px;
+        border-radius: 40px;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .trust-row {
+        display: flex;
+        gap: 35px;
+        margin-top: 45px;
+      }
+
+      .trust-box {
+        border-left: 3px solid #38bdf8;
+        padding-left: 15px;
+      }
+
+      .trust-box strong {
+        display: block;
+        font-size: 34px;
+      }
+
+      .trust-box span {
+        color: #cbd5e1;
+        font-size: 14px;
+      }
+
+      /* DASHBOARD */
+      .hero-dashboard {
+        background: rgba(255, 255, 255, .12);
+        backdrop-filter: blur(20px);
+        border-radius: 28px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, .25);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .4);
+      }
+
+      .dashboard-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      .red {
+        background: #ef4444
+      }
+
+      .yellow {
+        background: #eab308
+      }
+
+      .green {
+        background: #22c55e
+      }
+
+      .dashboard-top span {
+        margin-left: 10px;
+        font-weight: 600;
+      }
+
+      .erp-screen {
+        background: white;
+        color: #1e293b;
+        border-radius: 22px;
+        padding: 25px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .kpi {
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      .kpi i {
+        font-size: 28px;
+        color: #2563eb;
+      }
+
+      .kpi strong {
+        display: block;
+        font-size: 28px;
+        color: #2563eb;
+      }
+
+      .progress-card {
+        margin-top: 25px;
+        background: #eff6ff;
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background: #dbeafe;
+        border-radius: 20px;
+        margin-top: 15px;
+        overflow: hidden;
+      }
+
+      .progress-bar span {
+        display: block;
+        height: 100%;
+        width: 92%;
+        background:
+          linear-gradient(90deg,
+            #2563eb,
+            #38bdf8);
+      }
+
+      @media(max-width:1000px) {
+        .hero-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-content h1 {
+          font-size: 40px;
+        }
+
+        .trust-row {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media(max-width:600px) {
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .kpi-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .primary {
+        background: #f97316;
+        color: #fff
+      }
+
+      .secondary {
+        border: 1px solid #fff;
+        color: #fff
+      }
+
+      .section {
+        padding: 70px 0
+      }
+
+      .title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 20px
+      }
+
+      .center {
+        text-align: center;
+        color: #64748b
+      }
+
+      .intro-box {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 40px
+      }
+
+      .info {
+        padding: 30px;
+        border-radius: 20px;
+        background: #f8fafc;
+        text-align: center
+      }
+
+      .info i {
+        font-size: 35px;
+        color: #2563eb;
+        margin-bottom: 15px
+      }
+
+      .features {
+        background: #f8fafc
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 40px
+      }
+
+      .card {
+        padding: 30px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px #ddd;
+        transition: .3s
+      }
+
+      .card:hover {
+        transform: translateY(-8px)
+      }
+
+      .card i {
+        font-size: 35px;
+        color: #2563eb;
+        margin-bottom: 15px
+      }
+
+      /* MANUFACTURING JOURNEY ROADMAP*/
+      .roadmap-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #071b35, #0f4c81);
+        color: white;
+      }
+
+      .roadmap-section .title {
+        color: white;
+      }
+
+      .roadmap-section .center {
+        color: #cbd5e1;
+      }
+
+      .journey {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        margin-top: 50px;
+        position: relative;
+      }
+
+      /* Connecting line */
+      .journey::before {
+        content: "";
+        position: absolute;
+        top: 55px;
+        left: 8%;
+        right: 8%;
+        height: 3px;
+        background:
+          linear-gradient(90deg,
+            #38bdf8,
+            #2563eb);
+        z-index: 0;
+      }
+
+      .journey-step {
+        background:
+          rgba(255, 255, 255, .12);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, .25);
+        padding: 30px;
+        border-radius: 22px;
+        position: relative;
+        z-index: 1;
+        transition: .3s;
+      }
+
+      .journey-step:hover {
+        transform: translateY(-10px);
+        background:
+          rgba(255, 255, 255, .18);
+      }
+
+      .step-number {
+        position: absolute;
+        top: -18px;
+        right: 20px;
+        background: #f97316;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      .step-icon {
+        width: 65px;
+        height: 65px;
+        background:
+          linear-gradient(135deg,
+            #2563eb,
+            #38bdf8);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 20px;
+      }
+
+      .journey-step h3 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+
+      .journey-step p {
+        color: #dbeafe;
+        line-height: 1.6;
+      }
+
+      @media(max-width:1100px) {
+        .journey {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .journey::before {
+          display: none;
+        }
+      }
+
+      @media(max-width:600px) {
+        .journey {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .timeline {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 40px
+      }
+
+      .timeline div {
+        background: #2563eb;
+        padding: 20px;
+        border-radius: 20px
+      }
+
+      /*SAGE X3 MODULE SECTION*/
+      .modules-section {
+        background: #f8fafc;
+      }
+
+      .module-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .module-card {
+        background: white;
+        padding: 30px;
+        border-radius: 22px;
+        box-shadow:
+          0 10px 30px rgba(0, 0, 0, .08);
+        transition: .3s;
+        border: 1px solid #e2e8f0;
+      }
+
+      .module-card:hover {
+        transform: translateY(-10px);
+        box-shadow:
+          0 20px 45px rgba(37, 99, 235, .18);
+      }
+
+      .module-icon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          linear-gradient(135deg,
+            #2563eb,
+            #38bdf8);
+        border-radius: 18px;
+        color: white;
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      .module-card h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: #0f172a;
+      }
+
+      .module-card p {
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 15px;
+      }
+
+      .module-card ul {
+        padding-left: 18px;
+        color: #334155;
+      }
+
+      .module-card li {
+        margin-bottom: 8px;
+      }
+
+      .module-card.highlight {
+        border: 2px solid #2563eb;
+        background:
+          linear-gradient(135deg,
+            #eff6ff,
+            #ffffff);
+      }
+
+      @media(max-width:1100px) {
+        .module-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media(max-width:600px) {
+        .module-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* e-INVOICING SECTION */
+      .einvoice-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+        color: #1e293b;
+      }
+
+      .einvoice-section .title {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .einvoice-section .center {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 50px;
+      }
+
+      /* Flow Diagram */
+      .einvoice-flow {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .flow-step {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 25px 20px;
+        border-radius: 20px;
+        text-align: center;
+        flex: 1 1 200px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+      }
+
+      .flow-step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      }
+
+      .flow-step i {
+        font-size: 32px;
+        color: #2563eb;
+        margin-bottom: 15px;
+      }
+
+      .flow-step h4 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .flow-step p {
+        font-size: 14px;
+        color: #475569;
+        line-height: 1.6;
+      }
+
+      /* Arrow between steps */
+      .flow-arrow {
+        font-size: 28px;
+        color: #2563eb;
+        flex: 0 0 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Badges */
+      .einvoice-badges {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .einvoice-badges span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+      }
+
+      .einvoice-badges span i {
+        color: #2563eb;
+      }
+
+      .einvoice-badges span:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Mobile Responsiveness */
+      @media(max-width:900px) {
+        .einvoice-flow {
+          flex-direction: column;
+        }
+
+        .flow-arrow {
+          transform: rotate(90deg);
+          margin: 10px 0;
+        }
+      }
+
+      .contact {
+        text-align: center;
+        padding: 70px 0
+      }
+
+      form {
+        max-width: 600px;
+        margin: auto
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 15px;
+        margin: 8px;
+        border-radius: 10px;
+        border: 1px solid #ddd
+      }
+
+      button {
+        background: #2563eb;
+        color: #fff;
+        padding: 15px 40px;
+        border: 0;
+        border-radius: 30px
+      }
+
+      /* ENTERPRISE FOOTER*/
+      .premium-footer {
+        background:
+          linear-gradient(135deg,
+            #020617,
+            #0f172a);
+        color: white;
+        padding: 70px 0 25px;
+      }
+
+      /* CTA */
+      .footer-cta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background:
+          linear-gradient(135deg,
+            #2563eb,
+            #0ea5e9);
+        padding: 35px 45px;
+        border-radius: 25px;
+        margin-bottom: 60px;
+      }
+
+      .footer-cta h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .footer-cta p {
+        color: #dbeafe;
+      }
+
+      .footer-btn {
+        background: white;
+        color: #2563eb;
+        padding: 15px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      /* GRID */
+      .footer-grid {
+        display: grid;
+        grid-template-columns:
+          1.5fr 1fr 1fr;
+        gap: 50px;
+      }
+
+      .footer-column h3 {
+        font-size: 22px;
+        margin-bottom: 25px;
+      }
+
+      /* BRAND */
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .footer-logo {
+        width: 55px;
+        height: 55px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          linear-gradient(135deg,
+            #2563eb,
+            #38bdf8);
+        font-size: 25px;
+      }
+
+      .footer-brand h3 {
+        margin: 0;
+        font-size: 24px;
+      }
+
+      .footer-brand span {
+        color: #94a3b8;
+      }
+
+      .company p {
+        color: #cbd5e1;
+        line-height: 1.7;
+      }
+
+      /* ACHIEVEMENTS */
+      .achievement {
+        display: flex;
+        gap: 20px;
+        margin-top: 25px;
+      }
+
+      .achievement div {
+        background: #ffffff12;
+        padding: 15px 20px;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .achievement strong {
+        display: block;
+        font-size: 26px;
+        color: #38bdf8;
+      }
+
+      /* LINKS */
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column li {
+        margin-bottom: 14px;
+      }
+
+      .footer-column a {
+        text-decoration: none;
+        color: #cbd5e1;
+        transition: .3s;
+      }
+
+      .footer-column a:hover {
+        color: #38bdf8;
+      }
+
+      /* CONTACT */
+      .contact-column p {
+        color: #cbd5e1;
+        margin-bottom: 15px;
+      }
+
+      .contact-column i {
+        color: #38bdf8;
+        margin-right: 10px;
+      }
+
+      /* SOCIAL */
+      .social-links {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff15;
+        border-radius: 50%;
+        color: white;
+        transition: .3s;
+      }
+
+      .social-links a:hover {
+        background: #2563eb;
+        transform: translateY(-5px);
+      }
+
+      /* BOTTOM */
+      .footer-bottom {
+        border-top: 1px solid #334155;
+        margin-top: 50px;
+        padding-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        color: #94a3b8;
+        font-size: 14px;
+      }
+
+      @media(max-width:900px) {
+        .footer-cta {
+          flex-direction: column;
+          text-align: center;
+          gap: 25px;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+      }
+
+      @media(max-width:900px) {
+
+        .hero-wrapper,
+        .cards,
+        .modules,
+        .intro-box,
+        .footer-grid {
+          grid-template-columns: 1fr
+        }
+
+        .hero h1 {
+          font-size: 38px
+        }
+
+        .nav {
+          flex-direction: column
+        }
+
+        .arch {
+          flex-direction: column
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= HEADER / NAVIGATION ================= -->
+    <header class="site-header">
+      <div class="container navbar">
+        <!-- LOGO -->
+        <div class="brand">
+          <div class="brand-logo">
+            <i class="fa-solid fa-cloud"></i>
+          </div>
+          <div class="brand-text">
+            <h2>Greytrix</h2>
+            <span>Middle East</span>
+          </div>
+        </div>
+        <!-- MENU -->
+        <nav class="main-menu" id="mainMenu">
+          <a href="#features"> Solutions </a>
+          <a href="#modules"> Sage X3 Modules </a>
+          <a href="#einvoice"> e-Invoicing </a>
+          <a href="#contact"> Resources </a>
+          <a href="#contact" class="nav-cta">
+            <i class="fa-solid fa-calendar-check"></i> Book ERP Demo </a>
+        </nav>
+        <!-- MOBILE MENU BUTTON -->
+        <div class="menu-toggle" onclick="toggleMenu()">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-premium">
+      <div class="container hero-layout">
+        <!-- LEFT CONTENT -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fa-solid fa-industry"></i>SAGE X3 ERP | SMART MANUFACTURING PLATFORM
+          </div>
+          <h1> Transform Manufacturing with Intelligent ERP Automation </h1>
+          <p> Connect production, supply chain, inventory, finance and compliance with Sage X3 ERP. Drive operational excellence with real-time visibility across your manufacturing business. </p>
+          <div class="hero-actions">
+            <a href="#contact" class="hero-primary">
+              <i class="fa-solid fa-calendar-check"></i> Schedule ERP Demo </a>
+            <a href="#modules" class="hero-secondary"> Explore Manufacturing Solutions </a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-box">
+              <strong>25+</strong>
+              <span> Years ERP Experience </span>
+            </div>
+            <div class="trust-box">
+              <strong>500+</strong>
+              <span> Sage Customers </span>
+            </div>
+            <div class="trust-box">
+              <strong>350+</strong>
+              <span> Global Partners </span>
+            </div>
+          </div>
+        </div>
+        <!-- RIGHT ERP DASHBOARD -->
+        <div class="hero-dashboard">
+          <div class="dashboard-top">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <span> Sage X3 Manufacturing Intelligence </span>
+          </div>
+          <div class="erp-screen">
+            <h3> Manufacturing Overview </h3>
+            <div class="kpi-grid">
+              <div class="kpi">
+                <i class="fa-solid fa-industry"></i>
+                <h4> Production </h4>
+                <strong> 92% </strong>
+                <small> Efficiency </small>
+              </div>
+              <div class="kpi">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <h4> Inventory </h4>
+                <strong> 98% </strong>
+                <small> Accuracy </small>
+              </div>
+              <div class="kpi">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h4> Supply Chain </h4>
+                <strong> 95% </strong>
+                <small> Performance </small>
+              </div>
+              <div class="kpi">
+                <i class="fa-solid fa-file-invoice"></i>
+                <h4> ZATCA </h4>
+                <strong> 100% </strong>
+                <small> Compliance </small>
+              </div>
+            </div>
+            <div class="progress-card">
+              <div>Production Capacity </div>
+              <div class="progress-bar">
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= INTRO SECTION ================= -->
+    <section class="section">
+      <div class="container">
+        <h2 class="title">Transform Manufacturing Operations</h2>
+        <p class="center">Advanced Sage X3 capabilities for modern manufacturing enterprises.</p>
+        <div class="intro-box">
+          <div class="info">
+            <i class="fa-solid fa-industry"></i>
+            <h3>Smart Production</h3>
+            <p>Improve manufacturing efficiency.</p>
+          </div>
+          <div class="info">
+            <i class="fa-solid fa-link"></i>
+            <h3>Connected Supply Chain</h3>
+            <p>Real-time visibility across operations.</p>
+          </div>
+          <div class="info">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Business Intelligence</h3>
+            <p>Better decisions with analytics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= FEATURES SECTION ================= -->
+    <section id="features" class="section features">
+      <div class="container">
+        <h2 class="title">Why Choose Sage X3 ERP</h2>
+        <div class="cards">
+          <div class="card">
+            <i class="fa-solid fa-list-check"></i>
+            <h3>BOM Planning</h3>
+            <p>Control materials and assemblies.</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-flask"></i>
+            <h3>Formula Management</h3>
+            <p>Maintain quality and compliance.</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <h3>Inventory</h3>
+            <p>Real-time stock visibility.</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-gears"></i>
+            <h3>Automation</h3>
+            <p>Reduce operational costs.</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Analytics</h3>
+            <p>Actionable insights.</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-coins"></i>
+            <h3>Finance</h3>
+            <p>Profitability control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= ROADMAP SECTION ================= -->
+    <section class="roadmap-section">
+      <div class="container">
+        <h2 class="title"> Manufacturing Digital Transformation Journey </h2>
+        <p class="center"> From raw materials to finished products, Sage X3 connects every stage of your manufacturing ecosystem. </p>
+        <div class="journey">
+          <div class="journey-step">
+            <div class="step-number"> 01 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3> Raw Material Planning </h3>
+            <p> Manage procurement, suppliers and material availability. </p>
+          </div>
+          <div class="journey-step">
+            <div class="step-number"> 02 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <h3> BOM & Recipe Management </h3>
+            <p> Control product structures, formulas and production requirements. </p>
+          </div>
+          <div class="journey-step">
+            <div class="step-number"> 03 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <h3> Production Execution </h3>
+            <p> Automate manufacturing workflows and optimize resources. </p>
+          </div>
+          <div class="journey-step">
+            <div class="step-number"> 04 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <h3> Shop Floor Operations </h3>
+            <p> Track machines, labour and production performance. </p>
+          </div>
+          <div class="journey-step">
+            <div class="step-number"> 05 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-shield-check"></i>
+            </div>
+            <h3> Quality Control </h3>
+            <p> Maintain compliance and consistent product quality. </p>
+          </div>
+          <div class="journey-step">
+            <div class="step-number"> 06 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h3> Finished Goods & Inventory </h3>
+            <p> Optimize warehouse operations and stock visibility. </p>
+          </div>
+          <div class="journey-step">
+            <div class="step-number"> 07 </div>
+            <div class="step-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3> Analytics & Finance </h3>
+            <p> Measure profitability with real-time insights. </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= MODULES SECTION ================= -->
+    <section id="modules" class="section modules-section">
+      <div class="container">
+        <h2 class="title"> Mastering Sage X3 ERP Manufacturing Modules </h2>
+        <p class="center"> Complete manufacturing lifecycle management from planning to profitability. </p>
+        <div class="module-cards">
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <h3>Production Management</h3>
+            <p> Plan, schedule and execute manufacturing operations with complete visibility of work orders, resources and production capacity. </p>
+            <ul>
+              <li>Production planning</li>
+              <li>Work order management</li>
+              <li>Capacity optimization</li>
+            </ul>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <h3>Bill of Materials (BOM)</h3>
+            <p> Control raw materials, components and assemblies with accurate product structure management. </p>
+            <ul>
+              <li>Multi-level BOM tracking</li>
+              <li>Material planning</li>
+              <li>Cost calculation</li>
+            </ul>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h3>Inventory Management</h3>
+            <p> Maintain optimal inventory levels with real-time stock visibility across warehouses. </p>
+            <ul>
+              <li>Stock monitoring</li>
+              <li>Warehouse control</li>
+              <li>Demand planning</li>
+            </ul>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <h3>Supply Chain Management</h3>
+            <p> Improve procurement, supplier collaboration and delivery performance. </p>
+            <ul>
+              <li>Purchase management</li>
+              <li>Order tracking</li>
+              <li>Supplier visibility</li>
+            </ul>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <h3>Shop Floor Control</h3>
+            <p> Monitor machine utilization, labour hours and production efficiency in real time. </p>
+            <ul>
+              <li>Machine monitoring</li>
+              <li>Labour tracking</li>
+              <li>Production reporting</li>
+            </ul>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3>Analytics & Reporting</h3>
+            <p> Transform operational data into actionable business intelligence. </p>
+            <ul>
+              <li>Dashboards</li>
+              <li>KPI tracking</li>
+              <li>Performance analysis</li>
+            </ul>
+          </div>
+          <div class="module-card">
+            <div class="module-icon">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <h3>Financial Management</h3>
+            <p> Improve cost control, accounting accuracy and profitability analysis. </p>
+            <ul>
+              <li>Cost accounting</li>
+              <li>Budget control</li>
+              <li>Profitability reporting</li>
+            </ul>
+          </div>
+          <div class="module-card highlight">
+            <div class="module-icon">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <h3>e-Invoicing & Compliance</h3>
+            <p> Connect Sage ERP with tax authorities and automate compliant invoicing. </p>
+            <ul>
+              <li>ZATCA integration</li>
+              <li>Automated submissions</li>
+              <li>Compliance reporting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= E-INVOICE SECTION ================= -->
+    <section id="einvoice" class="einvoice-section">
+      <div class="container">
+        <h2 class="title"> ZATCA e-Invoicing & Compliance </h2>
+        <p class="center"> Automate electronic invoicing directly from Sage X3 ERP and ensure 100% compliance with Saudi ZATCA regulations. </p>
+        <!-- Architecture / Flow Diagram -->
+        <div class="einvoice-flow">
+          <div class="flow-step">
+            <i class="fa-solid fa-cubes-stacked"></i>
+            <h4>Sage X3 ERP</h4>
+            <p>Manage invoices, transactions, and financial operations.</p>
+          </div>
+          <div class="flow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+          <div class="flow-step">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h4>Greytrix Integration Layer</h4>
+            <p>Secure API connection to automate data posting.</p>
+          </div>
+          <div class="flow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+          <div class="flow-step">
+            <i class="fa-solid fa-building-columns"></i>
+            <h4>ZATCA Tax Authority</h4>
+            <p>Automated submission and compliance reporting.</p>
+          </div>
+        </div>
+        <!-- Compliance / Trust Badges -->
+        <div class="einvoice-badges">
+          <span>
+            <i class="fa-solid fa-check"></i> Native ERP Integration </span>
+          <span>
+            <i class="fa-solid fa-clock"></i> Real-Time Posting </span>
+          <span>
+            <i class="fa-solid fa-shield-halved"></i> Secure Bi-Directional Flow </span>
+          <span>
+            <i class="fa-solid fa-bell"></i> Automated Alerts & Notifications </span>
+        </div>
+      </div>
+    </section>
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="title">Get Your Sage ERP Assessment</h2>
+        <form>
+          <input placeholder="Name">
+          <input placeholder="Company">
+          <input placeholder="Email">
+          <input placeholder="Phone">
+          <textarea placeholder="Requirement"></textarea>
+          <button>Submit Request</button>
+        </form>
+      </div>
+    </section>
+    <!-- ================= FOOTER SECTION ================= -->
+    <footer class="premium-footer">
+      <div class="container">
+        <!-- FOOTER CTA -->
+        <div class="footer-cta">
+          <div>
+            <h2> Ready to Transform Your Manufacturing Operations? </h2>
+            <p> Connect with Sage X3 experts and discover how ERP automation can improve your business. </p>
+          </div>
+          <a href="#contact" class="footer-btn"> Schedule ERP Consultation </a>
+        </div>
+        <div class="footer-grid">
+          <!-- COMPANY -->
+          <div class="footer-column company">
+            <div class="footer-brand">
+              <div class="footer-logo">
+                <i class="fa-solid fa-cloud"></i>
+              </div>
+              <div>
+                <h3> Greytrix Middle East </h3>
+                <span> Sage ERP Solutions Partner </span>
+              </div>
+            </div>
+            <p> 25+ Years of market presence delivering enterprise ERP solutions worldwide. </p>
+            <div class="achievement">
+              <div>
+                <strong> 25+ </strong>
+                <span> Years </span>
+              </div>
+              <div>
+                <strong> 500+ </strong>
+                <span> Customers </span>
+              </div>
+              <div>
+                <strong> 350+ </strong>
+                <span> Partners </span>
+              </div>
+            </div>
+          </div>
+          <!-- QUICK LINKS -->
+          <div class="footer-column">
+            <h3> Quick Links </h3>
+            <ul>
+              <li>
+                <a href="#features"> Manufacturing Solutions </a>
+              </li>
+              <li>
+                <a href="#modules"> Sage X3 Modules </a>
+              </li>
+              <li>
+                <a href="#einvoice"> ZATCA e-Invoicing </a>
+              </li>
+              <li>
+                <a href="#"> ERP Resources </a>
+              </li>
+              <li>
+                <a href="#contact"> Contact Sales </a>
+              </li>
+            </ul>
+          </div>
+          <!-- CONTACT -->
+          <div class="footer-column contact-column">
+            <h3> Contact Us </h3>
+            <p>
+              <i class="fa-solid fa-globe"></i> www.greytrix.com/middle-east/
+            </p>
+            <p>
+              <i class="fa-solid fa-phone"></i> +971 544652747
+            </p>
+            <p>
+              <i class="fa-solid fa-envelope"></i> abc@greytrix.com
+            </p>
+            <p>
+              <i class="fa-solid fa-location-dot"></i> Greytrix Middle East
+            </p>
+            <div class="social-links">
+              <a>
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a>
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a>
+                <i class="fab fa-x-twitter"></i>
+              </a>
+              <a>
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+          <p> © 2026 Greytrix Middle East. All Rights Reserved. </p>
+          <div> Privacy Policy | Terms & Conditions </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // document.querySelectorAll('a[href^="#"]').forEach(a => {
+      //     a.onclick = e => {
+      //         e.preventDefault();
+      //         document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
+      //     }
+      // });
+      function toggleMenu() {
+        document.getElementById("mainMenu").classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>
